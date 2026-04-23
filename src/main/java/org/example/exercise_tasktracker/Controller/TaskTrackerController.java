@@ -25,24 +25,38 @@ public class TaskTrackerController {
         return "task added successfully";
     }
 
-    @PutMapping("/update/{index}")
-    public String updateTask(@PathVariable int index , @RequestBody TaskTracker todo){
-        todos.set(index,todo);
-        return "Task updated successfully";
-    }
+    @PutMapping("/update/{id}")
+    public String updateTask(@PathVariable String id, @RequestBody TaskTracker todo) {
 
-
-    @PutMapping("/done-not/{index}")
-    public String doneOrNotTask(@PathVariable int index){
-
-        if (todos.get(index).getStatus().equalsIgnoreCase("not done")){
-            todos.get(index).setStatus("done");
-            return "Task changed into Done";
-        }else {
-            todos.get(index).setStatus("not done");
-            return "Task changed into Not Done";
+        for (int i = 0; i < todos.size(); i++) {
+            if (todos.get(i).getId().equals(id)) {
+                todo.setId(id);
+                todos.set(i, todo);
+                return "Task updated successfully";
+            }
         }
+        return "Task not found";
     }
+
+
+
+    @PutMapping("/done-not/{id}")
+    public String doneOrNotTask(@PathVariable String id) {
+
+        for (TaskTracker task : todos) {
+            if (task.getId().equals(id)) {
+                if (task.getStatus().equalsIgnoreCase("not done")) {
+                    task.setStatus("done");
+                    return "Task changed into Done";
+                } else {
+                    task.setStatus("not done");
+                    return "Task changed into Not Done";
+                }
+            }
+        }
+        return "Task not found";
+    }
+
 
 
     @GetMapping("/title-search/{title}")
@@ -57,11 +71,17 @@ public class TaskTrackerController {
         return null;
     }
 
-    @DeleteMapping("/delete/{index}")
-    public String deleteTask(@PathVariable int index){
-        todos.remove(index);
-        return "Task deleted successfully";
+    @DeleteMapping("/delete/{id}")
+    public String deleteTask(@PathVariable String id) {
+        for (int i = 0; i < todos.size(); i++) {
+            if (todos.get(i).getId().equals(id)) {
+                todos.remove(i);
+                return "Task deleted successfully";
+            }
+        }
+        return "Task not found";
     }
+
 
 
 

@@ -7,7 +7,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class TaskTracker {
 
-    private int id;
+    private String id;
     private String title;
     private String description;
     private String status;
