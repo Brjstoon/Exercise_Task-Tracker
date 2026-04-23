@@ -60,6 +60,7 @@ public class TaskTrackerController {
     @DeleteMapping("/delete/{index}")
     public String deleteTask(@PathVariable int index){
         todos.remove(index);
+        return "Task deleted successfully";
     }
 
 
